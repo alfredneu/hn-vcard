@@ -1,0 +1,23 @@
+{
+  "name": "hn-vcard",
+  "version": "1.0.0",
+  "description": "Create VCARD from csv",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alfredneu/hn-vcard.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/alfredneu/hn-vcard/issues"
+  },
+  "homepage": "https://github.com/alfredneu/hn-vcard#readme",
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "vcard-creator": "^0.7.2"
+  }
+}
