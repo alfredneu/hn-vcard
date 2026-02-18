@@ -12,7 +12,8 @@ const csvPath = process.argv[2] || 'CSV-for-VCARD.csv'
 const csv = fs.readFileSync(csvPath, 'latin1')
 const records = parse(csv, { columns: true, skip_empty_lines: true, delimiter: ";" })
 
-const outfile = fs.openSync(csvPath.replace(/\.csv$/i, '.vcf'), 'w')
+const d = new Date();
+const outfile = fs.openSync('HN-Anschriften-VCARD'.concat("-", d.getFullYear(), "-", d.getMonth(), "-", d.getDate(), '.vcf'), 'w')
 
 
 // Helper to safely access fields
@@ -95,8 +96,8 @@ records.forEach((row, i) => {
   const vcf = myVCard.toString()
 
   // Print to stdout and write a file per contact
-  console.log(`--- vCard ${i + 1} ---`)
-  console.log(vcf)
+  // console.log(`--- vCard ${i + 1} ---`)
+  // console.log(vcf)
   fs.writeSync(outfile, vcf, null, 'utf-8')
   
 })
